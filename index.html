@@ -1,0 +1,871 @@
+ <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Relâmpago McQueen - O Campeão da Piston Cup</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                radial-gradient(circle at top, #333 0%, #111 55%);
+            color: white;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.35),
+                    rgba(0,0,0,.75)
+                ),
+                url("https://image.tmdb.org/t/p/original/6QSfz952HN7Ac3JmRwQW4Dehn4q.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            box-shadow: 0 5px 25px #000;
+        }
+
+        .hero {
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin: 0;
+            color: #ffcc00;
+            text-transform: uppercase;
+            text-shadow:
+                4px 4px 0 #c40000,
+                7px 7px 12px #000;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 5px #000;
+        }
+
+        .number95 {
+            display: inline-block;
+            background: #d40000;
+            border: 4px solid #ffcc00;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            line-height: 112px;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 0 30px rgba(255,204,0,.6);
+        }
+
+        /* ================= MENU ================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #090909;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 3px solid #e60000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 12px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: #222;
+            margin-bottom: 35px;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 6px solid #e60000;
+            box-shadow: 0 8px 25px rgba(0,0,0,.45);
+        }
+
+        h2 {
+            color: #ffcc00;
+            font-size: 2rem;
+            border-bottom: 3px solid #e60000;
+            display: inline-block;
+            padding-bottom: 7px;
+        }
+
+        h3 {
+            color: #ffcc00;
+        }
+
+        p {
+            color: #ddd;
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        strong {
+            color: #fff;
+        }
+
+        /* ================= DESTAQUE ================= */
+
+        .quote {
+            background: linear-gradient(135deg, #d40000, #ff6600);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px #000;
+        }
+
+        /* ================= CARDS ================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #151515;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #444;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #ffcc00;
+            box-shadow: 0 10px 20px rgba(255,204,0,.2);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+        }
+
+        /* ================= GALERIA ================= */
+
+        .gallery {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .photo {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 3px solid #ffcc00;
+            background: #111;
+            box-shadow: 0 5px 15px #000;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s;
+        }
+
+        .photo:hover img {
+            transform: scale(1.12);
+        }
+
+        .caption {
+            padding: 12px;
+            text-align: center;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        /* ================= TIMELINE ================= */
+
+        .timeline {
+            border-left: 4px solid #e60000;
+            padding-left: 25px;
+        }
+
+        .event {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .event::before {
+            content: "";
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: #ffcc00;
+            border-radius: 50%;
+            border: 3px solid #e60000;
+        }
+
+        .event h3 {
+            margin-bottom: 5px;
+        }
+
+        /* ================= TABELA ================= */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 14px;
+            text-align: left;
+        }
+
+        th {
+            background: #d40000;
+        }
+
+        tr:nth-child(even) {
+            background: #303030;
+        }
+
+        /* ================= LISTA ================= */
+
+        ul {
+            line-height: 2;
+            color: #ddd;
+        }
+
+        li::marker {
+            color: #ffcc00;
+        }
+
+        /* ================= BANNER ================= */
+
+        .banner {
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    rgba(220,0,0,.8),
+                    rgba(0,0,0,.75)
+                ),
+                url("https://image.tmdb.org/t/p/original/6QSfz952HN7Ac3JmRwQW4Dehn4q.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            text-align: center;
+        }
+
+        .banner h2 {
+            border: none;
+            font-size: 3rem;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #080808;
+            text-align: center;
+            padding: 35px;
+            color: #777;
+            border-top: 3px solid #e60000;
+        }
+
+        footer span {
+            color: #ffcc00;
+        }
+
+        /* ================= RESPONSIVO ================= */
+
+        @media (max-width: 700px) {
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+                font-size: .9rem;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="hero">
+
+        <h1>Relâmpago McQueen</h1>
+
+        <p>
+            ⚡ O campeão que aprendeu que vencer não é tudo ⚡
+        </p>
+
+        <div class="number95">
+            95
+        </div>
+
+    </div>
+
+</header>
+
+
+<nav>
+
+    <a href="#historia">História</a>
+    <a href="#personalidade">Personalidade</a>
+    <a href="#amigos">Amigos</a>
+    <a href="#rivais">Rivais</a>
+    <a href="#filmes">Filmes</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#curiosidades">Curiosidades</a>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- ================= HISTÓRIA ================= -->
+
+<section id="historia">
+
+    <h2>🏁 Quem é Relâmpago McQueen?</h2>
+
+    <p>
+        Relâmpago McQueen é o protagonista da franquia
+        <strong>Carros</strong>, produzida pela Pixar Animation Studios.
+        Ele é um carro de corrida vermelho identificado pelo número
+        <strong>95</strong>.
+    </p>
+
+    <p>
+        Quando aparece pela primeira vez, McQueen é extremamente
+        talentoso, competitivo e confiante. Seu grande objetivo é vencer
+        a Copa Pistão e conquistar o título de campeão.
+    </p>
+
+    <p>
+        Entretanto, depois de um acidente durante uma viagem, ele acaba
+        chegando à pequena cidade de <strong>Radiator Springs</strong>.
+        Essa experiência transforma completamente sua maneira de enxergar
+        a vida.
+    </p>
+
+    <div class="quote">
+        🏎️ "Ka-chow!" ⚡
+    </div>
+
+</section>
+
+
+<!-- ================= PERSONALIDADE ================= -->
+
+<section id="personalidade">
+
+    <h2>🧠 Personalidade</h2>
+
+    <p>
+        No início de sua história, McQueen é bastante egocêntrico.
+        Ele acredita que seu talento individual é suficiente para vencer
+        qualquer corrida.
+    </p>
+
+    <p>
+        Com o passar do tempo, ele aprende importantes valores como
+        <strong>amizade, humildade, trabalho em equipe e respeito pelos
+        adversários</strong>.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🏎️</div>
+            <h3>Competitivo</h3>
+            <p>
+                Adora correr e sempre procura melhorar seu desempenho.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h3>Amigável</h3>
+            <p>
+                Aprende a valorizar seus amigos muito mais do que os
+                troféus.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💪</div>
+            <h3>Determinado</h3>
+            <p>
+                Não desiste facilmente quando encontra dificuldades.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧑‍🏫</div>
+            <h3>Mentor</h3>
+            <p>
+                Mais tarde, passa seus conhecimentos para uma nova geração
+                de corredores.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AMIGOS ================= -->
+
+<section id="amigos">
+
+    <h2>🤝 Amigos e personagens importantes</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🛻</div>
+            <h3>Mate</h3>
+            <p>
+                O melhor amigo de McQueen. Um caminhão-guincho divertido,
+                leal e extremamente importante para sua vida.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💙</div>
+            <h3>Sally Carrera</h3>
+            <p>
+                Sally ajuda McQueen a compreender melhor Radiator Springs
+                e se torna uma das pessoas mais importantes de sua vida.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏆</div>
+            <h3>Doc Hudson</h3>
+            <p>
+                O lendário Hudson Hornet. Ele se torna mentor de McQueen
+                e ensina que experiência e humildade são fundamentais.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛞</div>
+            <h3>Luigi e Guido</h3>
+            <p>
+                Dois personagens que trabalham na Casa Della Tires e
+                ajudam McQueen durante sua jornada.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RIVAIS ================= -->
+
+<section id="rivais">
+
+    <h2>⚔️ Grandes rivais</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Chick Hicks</h3>
+
+            <p>
+                Um dos principais rivais de McQueen no primeiro filme.
+                Chick é conhecido por seu comportamento agressivo e por
+                fazer de tudo para ganhar.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Jackson Storm</h3>
+
+            <p>
+                Um corredor moderno e extremamente veloz que aparece em
+                Carros 3. Sua tecnologia e treinamento representam uma
+                nova geração das corridas.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FILMES ================= -->
+
+<section id="filmes">
+
+    <h2>🎬 A evolução nos filmes</h2>
+
+    <div class="timeline">
+
+        <div class="event">
+
+            <h3>2006 — Carros</h3>
+
+            <p>
+                McQueen chega a Radiator Springs e aprende importantes
+                lições sobre amizade, responsabilidade e humildade.
+            </p>
+
+        </div>
+
+        <div class="event">
+
+            <h3>2011 — Carros 2</h3>
+
+            <p>
+                McQueen participa de uma competição internacional e viaja
+                por diferentes países ao lado de Mate.
+            </p>
+
+        </div>
+
+        <div class="event">
+
+            <h3>2017 — Carros 3</h3>
+
+            <p>
+                McQueen enfrenta uma nova geração de corredores e precisa
+                decidir qual será seu futuro nas pistas.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HABILIDADES ================= -->
+
+<section>
+
+    <h2>⚡ Habilidades do McQueen</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🏁 Corridas</h3>
+            <p>
+                É um piloto altamente habilidoso e experiente.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🛞 Derrapagem</h3>
+            <p>
+                Aprendeu técnicas de direção na terra com Doc Hudson.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Velocidade</h3>
+            <p>
+                Sua velocidade é uma de suas principais características
+                como corredor.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🧠 Estratégia</h3>
+            <p>
+                Com a experiência, aprende a usar estratégia em vez de
+                depender apenas da velocidade.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALERIA ================= -->
+
+<section id="galeria">
+
+    <h2>📸 Galeria do Relâmpago McQueen</h2>
+
+    <div class="gallery">
+
+        <div class="photo">
+
+            <img
+                src="https://image.tmdb.org/t/p/original/6QSfz952HN7Ac3JmRwQW4Dehn4q.jpg"
+                alt="Relâmpago McQueen"
+            >
+
+            <div class="caption">
+                Relâmpago McQueen 🏎️
+            </div>
+
+        </div>
+
+
+        <div class="photo">
+
+            <img
+                src="https://image.tmdb.org/t/p/original/9Q0sQ8q9QJ8Q9Q9Q9Q9Q9Q9Q9Q.jpg"
+                alt="McQueen"
+            >
+
+            <div class="caption">
+                O número 95 ⚡
+            </div>
+
+        </div>
+
+
+        <div class="photo">
+
+            <img
+                src="https://i-mom.unimedias.fr/2024-01/flash_mcqueen_personnages-cars.jpg?auto=format%2Ccompress&cs=tinysrgb&w=1200"
+                alt="Relâmpago McQueen em Cars"
+            >
+
+            <div class="caption">
+                O campeão da Piston Cup 🏆
+            </div>
+
+        </div>
+
+
+        <div class="photo">
+
+            <img
+                src="https://kartinkof.club/uploads/posts/2023-05/1683461624_kartinkof-club-p-makkuin-kartinki-35.jpg"
+                alt="Relâmpago McQueen vermelho"
+            >
+
+            <div class="caption">
+                McQueen em ação 🔥
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CURIOSIDADES ================= -->
+
+<section id="curiosidades">
+
+    <h2>🤯 Curiosidades</h2>
+
+    <ul>
+
+        <li>
+            O número de corrida de McQueen é <strong>95</strong>.
+        </li>
+
+        <li>
+            Seu principal patrocinador é a <strong>Rust-eze</strong>.
+        </li>
+
+        <li>
+            A cidade de <strong>Radiator Springs</strong> é inspirada
+            em locais associados à histórica Rota 66.
+        </li>
+
+        <li>
+            McQueen começa sua história pensando principalmente em
+            velocidade e fama, mas termina valorizando muito mais seus
+            relacionamentos.
+        </li>
+
+        <li>
+            Doc Hudson tem um papel fundamental no desenvolvimento de
+            McQueen como piloto.
+        </li>
+
+        <li>
+            Em <strong>Carros 3</strong>, McQueen enfrenta o desafio de
+            competir contra uma geração de carros tecnologicamente mais
+            avançados.
+        </li>
+
+        <li>
+            Cruz Ramirez passa a ter um papel importante na trajetória
+            de McQueen durante seu treinamento.
+        </li>
+
+        <li>
+            Uma das principais mensagens da franquia é que
+            <strong>ser campeão não significa apenas chegar em primeiro
+            lugar</strong>.
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- ================= FICHA ================= -->
+
+<section>
+
+    <h2>📋 Ficha do Campeão</h2>
+
+    <table>
+
+        <tr>
+            <th>Característica</th>
+            <th>Informação</th>
+        </tr>
+
+        <tr>
+            <td>Nome</td>
+            <td>Relâmpago McQueen</td>
+        </tr>
+
+        <tr>
+            <td>Número</td>
+            <td>95</td>
+        </tr>
+
+        <tr>
+            <td>Cor</td>
+            <td>Vermelho</td>
+        </tr>
+
+        <tr>
+            <td>Patrocinador</td>
+            <td>Rust-eze</td>
+        </tr>
+
+        <tr>
+            <td>Profissão</td>
+            <td>Carro de corrida</td>
+        </tr>
+
+        <tr>
+            <td>Melhor amigo</td>
+            <td>Mate</td>
+        </tr>
+
+        <tr>
+            <td>Mentor</td>
+            <td>Doc Hudson</td>
+        </tr>
+
+        <tr>
+            <td>Interesse romântico</td>
+            <td>Sally Carrera</td>
+        </tr>
+
+        <tr>
+            <td>Principal cidade</td>
+            <td>Radiator Springs</td>
+        </tr>
+
+        <tr>
+            <td>Principais rivais</td>
+            <td>Chick Hicks e Jackson Storm</td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- ================= BANNER FINAL ================= -->
+
+<div class="banner">
+
+    <h2>KA-CHOW! ⚡</h2>
+
+    <p>
+        A velocidade pode fazer você chegar primeiro.
+        A amizade faz a jornada valer a pena.
+    </p>
+
+</div>
+
+
+</div>
+
+
+<footer>
+
+    <p>
+        Projeto sobre <span>Relâmpago McQueen</span> —
+        Carros 🏎️⚡
+    </p>
+
+    <p>
+        Desenvolvido em HTML e CSS.
+    </p>
+
+</footer>
+
+</body>
+</html>
+
